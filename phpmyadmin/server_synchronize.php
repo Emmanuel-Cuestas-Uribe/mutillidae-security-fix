@@ -118,7 +118,7 @@ if ((isset($_REQUEST['submit_connect']))) {
             }
             ${"{$con}_db_selected"} = PMA_DBI_select_db(${"{$con}_db"}, ${"{$con}_link"});
             ${"{$con}_version"} = PMA_DBI_fetch_value('SELECT VERSION()', 0, 0, ${"{$con}_link"});
-            ${"{$con}_is_drizzle"} = (bool)preg_match('/\d{4}\./', ${"{$con}_version"});
+            ${"{$con}_is_drizzle"} = (bool)preg_match('/\d[4]\./', ${"{$con}_version"});
         } // end foreach ($cons as $con)
 
         if (($src_db_selected != 1) || ($trg_db_selected != 1)) {
@@ -1019,7 +1019,7 @@ if (isset($_REQUEST['synchronize_db'])) {
     if ('cur' != $_SESSION['src_type']) {
         $src_link = PMA_DBI_connect($src_username, $src_password, $is_controluser = false, $_SESSION['src_server']);
         $src_version = PMA_DBI_fetch_value('SELECT VERSION()', 0, 0, $src_link);
-        $src_is_drizzle = (bool)preg_match('/\d{4}\./', $src_version);
+        $src_is_drizzle = (bool)preg_match('/\d[4]\./', $src_version);
     } else {
         $src_link = $GLOBALS['userlink'];
         $src_version = PMA_MYSQL_STR_VERSION;
@@ -1031,7 +1031,7 @@ if (isset($_REQUEST['synchronize_db'])) {
     if ('cur' != $_SESSION['trg_type']) {
         $trg_link = PMA_DBI_connect($trg_username, $trg_password, $is_controluser = false, $_SESSION['trg_server']);
         $trg_version = PMA_DBI_fetch_value('SELECT VERSION()', 0, 0, $trg_link);
-        $trg_is_drizzle = (bool)preg_match('/\d{4}\./', $trg_version);
+        $trg_is_drizzle = (bool)preg_match('/\d[4]\./', $trg_version);
     } else {
         $trg_link = $GLOBALS['userlink'];
         $trg_version = PMA_MYSQL_STR_VERSION;

@@ -1549,7 +1549,7 @@ $cfg['Export']['latex_mime'] = true;
  *
  * @global string $cfg['Export']['latex_null']
  */
-$cfg['Export']['latex_null'] = '\textit{NULL}';
+$cfg['Export']['latex_null'] = '\textit[NULL]';
 
 /**
  *

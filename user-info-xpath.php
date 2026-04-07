@@ -215,9 +215,9 @@
 				$lHTMLUsername = $lUsername;
 			}// end if			
 			
-			$lXPathQueryString = "//Employee[UserName='{USERNAME}' and Password='{PASSWORD}']";
-			$lXPathQueryString = str_replace("{USERNAME}", $lXPathUsername, $lXPathQueryString);
-			$lXPathQueryString = str_replace("{PASSWORD}", $lXPathPassword, $lXPathQueryString);
+			$lXPathQueryString = "//Employee[UserName='[USERNAME]' and Password='[PASSWORD]']";
+			$lXPathQueryString = str_replace("[USERNAME]", $lXPathUsername, $lXPathQueryString);
+			$lXPathQueryString = str_replace("[PASSWORD]", $lXPathPassword, $lXPathQueryString);
 			$lXMLQueryResults = $XMLHandler->ExecuteXPATHQuery($lXPathQueryString);
 			
 			if($lEncodeOutput){

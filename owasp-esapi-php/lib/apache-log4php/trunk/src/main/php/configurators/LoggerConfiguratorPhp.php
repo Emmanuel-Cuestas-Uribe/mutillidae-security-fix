@@ -43,7 +43,7 @@
  *             'class' => 'LoggerAppenderEcho',
  *             'layout' => array(
  *                 'class' => 'LoggerPatternLayout',
- *                 'conversionPattern' => "%d{Y-m-d H:i:s} %-5p %c %X{username}: %m in %F at %L%n",
+ *                 'conversionPattern' => "%d{Y-m-d H:i:s} %-5p %c %X[username]: %m in %F at %L%n",
  *             ),
  *         ),
  *     ),

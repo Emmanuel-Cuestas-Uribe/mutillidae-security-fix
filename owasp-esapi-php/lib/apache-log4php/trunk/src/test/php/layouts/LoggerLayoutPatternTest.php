@@ -23,14 +23,14 @@
  * @link       http://logging.apache.org/log4php
  */
 
-// TODO: Should also test complex patterns like: "%d{Y-m-d H:i:s} %-5p %c %X{username}: %m in %F at %L%n"
+// TODO: Should also test complex patterns like: "%d{Y-m-d H:i:s} %-5p %c %X[username]: %m in %F at %L%n"
 class LoggerLayoutPatternTest extends PHPUnit_Framework_TestCase {
         
 	public function testErrorLayout() {
 		$event = new LoggerLoggingEvent("LoggerLayoutXml", new Logger("TEST"), LoggerLevel::getLevelError(), "testmessage");
 
 		$layout = new LoggerLayoutPattern();
-		$layout->setConversionPattern("%-5p %c %X{username}: %m in %F at %L%n");
+		$layout->setConversionPattern("%-5p %c %X[username]: %m in %F at %L%n");
 		$v = $layout->format($event);
 		$e = 'ERROR TEST : testmessage in NA at NA'.PHP_EOL;
 
@@ -53,7 +53,7 @@ Undefined index:  log4php.LoggerPatternConverter.spaces
 		$event = new LoggerLoggingEvent("LoggerLayoutXml", new Logger("TEST"), LoggerLevel::getLevelWarn(), "testmessage");
 
 		$layout = new LoggerLayoutPattern();
-		$layout->setConversionPattern("%-5p %c %X{username}: %m in %F at %L%n");
+		$layout->setConversionPattern("%-5p %c %X[username]: %m in %F at %L%n");
 		$v = $layout->format($event);
 		$e = 'WARN TEST : testmessage in NA at NA'.PHP_EOL;
 		

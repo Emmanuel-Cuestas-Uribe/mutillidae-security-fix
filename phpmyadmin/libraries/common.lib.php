@@ -1557,7 +1557,7 @@ $only_down = false, $noTrailingZero = true)
     // If we dont want any zeros after the comma just add the thousand seperator
     if ($noTrailingZero) {
         $value = PMA_localizeNumber(
-            preg_replace('/(?<=\d)(?=(\d{3})+(?!\d))/', ',', $value)
+            preg_replace('/(?<=\d)(?=(\d[3])+(?!\d))/', ',', $value)
         );
     } else {
         //number_format is not multibyte safe, str_replace is safe

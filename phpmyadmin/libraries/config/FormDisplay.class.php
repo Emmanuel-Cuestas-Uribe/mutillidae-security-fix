@@ -54,7 +54,7 @@ class FormDisplay
 
     /**
      * Language strings which will be sent to PMA_messages JS variable
-     * Will be looked up in $GLOBALS: str{value} or strSetup{value}
+     * Will be looked up in $GLOBALS: str[value] or strSetup[value]
      * @var array
      */
     private $js_lang_strings = array();

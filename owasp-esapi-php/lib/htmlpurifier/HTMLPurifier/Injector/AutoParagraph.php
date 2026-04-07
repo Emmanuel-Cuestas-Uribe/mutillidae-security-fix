@@ -151,7 +151,7 @@ class HTMLPurifier_Injector_AutoParagraph extends HTMLPurifier_Injector
                 if ($this->_isInline($token)) {
                     // State 3.1: <b>
                     //            ---
-                    // This is where the {p} tag is inserted, not reflected in
+                    // This is where the [p] tag is inserted, not reflected in
                     // inputTokens yet, however.
                     $token = array($this->_pStart(), $token);
                 } else {
@@ -164,7 +164,7 @@ class HTMLPurifier_Injector_AutoParagraph extends HTMLPurifier_Injector
                     if (
                         !$prev instanceof HTMLPurifier_Token_Text
                     ) {
-                        // State 3.1.1: ...</p>{p}<b>
+                        // State 3.1.1: ...</p>[p]<b>
                         //                        ---
 
                         // State 3.2.1: ...</p><div>
@@ -173,7 +173,7 @@ class HTMLPurifier_Injector_AutoParagraph extends HTMLPurifier_Injector
                         if (!is_array($token)) $token = array($token);
                         array_unshift($token, new HTMLPurifier_Token_Text("\n\n"));
                     } else {
-                        // State 3.1.2: ...</p>\n\n{p}<b>
+                        // State 3.1.2: ...</p>\n\n[p]<b>
                         //                            ---
 
                         // State 3.2.2: ...</p>\n\n<div>

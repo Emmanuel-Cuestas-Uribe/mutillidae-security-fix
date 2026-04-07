@@ -225,7 +225,7 @@ class LoggerOptionConverter {
 	 * <p>For example, if the "MY_CONSTANT" contains "value", then
 	 * the call
 	 * <code>
-	 * $s = LoggerOptionConverter::substituteVars("Value of key is ${MY_CONSTANT}.");
+	 * $s = LoggerOptionConverter::substituteVars("Value of key is $[MY_CONSTANT].");
 	 * </code>
 	 * will set the variable <i>$s</i> to "Value of key is value.".</p>
 	 * 
@@ -236,7 +236,7 @@ class LoggerOptionConverter {
 	 * <p>For example, if {@link getSystemProperty()} cannot find any value for the key
 	 * "inexistentKey", then the call
 	 * <code>
-	 * $s = LoggerOptionConverter::substVars("Value of inexistentKey is [${inexistentKey}]");
+	 * $s = LoggerOptionConverter::substVars("Value of inexistentKey is [$[inexistentKey]]");
 	 * </code>
 	 * will set <var>$s</var> to "Value of inexistentKey is []".</p>
 	 * 
@@ -284,10 +284,10 @@ class LoggerOptionConverter {
 
 					if(!empty($replacement)) {
 						// Do variable substitution on the replacement string
-						// such that we can solve "Hello ${x2}" as "Hello p1" 
+						// such that we can solve "Hello $[x2]" as "Hello p1" 
 						// the where the properties are
 						// x1=p1
-						// x2=${x1}
+						// x2=$[x1]
 						$recursiveReplacement = LoggerOptionConverter::substVars($replacement, $props);
 						$sbuf .= $recursiveReplacement;
 					}

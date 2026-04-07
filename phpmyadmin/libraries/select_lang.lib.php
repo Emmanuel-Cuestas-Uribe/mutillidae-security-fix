@@ -171,7 +171,7 @@ function PMA_langDetect($str, $envType)
  *    environment variables.
  *    These values contain:
  *    - the "official" ISO language code and, if required, the dialect code
- *      too ('bu' for Bulgarian, 'fr([-_][[:alpha:]]{2})?' for all French
+ *      too ('bu' for Bulgarian, 'fr([-_][[:alpha:]][2])?' for all French
  *      dialects, 'zh[-_]tw' for Chinese traditional...), the dialect has to
  *      be specified first;
  *    - the '|' character (it means 'OR');

@@ -914,14 +914,14 @@ function timestamp_to_iso8601($timestamp,$utc=true){
 	}
 	if($utc){
 		$pattern = '/'.
-		'([0-9]{4})-'.	// centuries & years CCYY-
-		'([0-9]{2})-'.	// months MM-
-		'([0-9]{2})'.	// days DD
+		'([0-9][4])-'.	// centuries & years CCYY-
+		'([0-9][2])-'.	// months MM-
+		'([0-9][2])'.	// days DD
 		'T'.			// separator T
-		'([0-9]{2}):'.	// hours hh:
-		'([0-9]{2}):'.	// minutes mm:
-		'([0-9]{2})(\.[0-9]*)?'. // seconds ss.ss...
-		'(Z|[+\-][0-9]{2}:?[0-9]{2})?'. // Z to indicate UTC, -/+HH:MM:SS.SS... for local tz's
+		'([0-9][2]):'.	// hours hh:
+		'([0-9][2]):'.	// minutes mm:
+		'([0-9][2])(\.[0-9]*)?'. // seconds ss.ss...
+		'(Z|[+\-][0-9][2]:?[0-9][2])?'. // Z to indicate UTC, -/+HH:MM:SS.SS... for local tz's
 		'/';
 
 		if(preg_match($pattern,$datestr,$regs)){
@@ -942,14 +942,14 @@ function timestamp_to_iso8601($timestamp,$utc=true){
 */
 function iso8601_to_timestamp($datestr){
 	$pattern = '/'.
-	'([0-9]{4})-'.	// centuries & years CCYY-
-	'([0-9]{2})-'.	// months MM-
-	'([0-9]{2})'.	// days DD
+	'([0-9][4])-'.	// centuries & years CCYY-
+	'([0-9][2])-'.	// months MM-
+	'([0-9][2])'.	// days DD
 	'T'.			// separator T
-	'([0-9]{2}):'.	// hours hh:
-	'([0-9]{2}):'.	// minutes mm:
-	'([0-9]{2})(\.[0-9]+)?'. // seconds ss.ss...
-	'(Z|[+\-][0-9]{2}:?[0-9]{2})?'. // Z to indicate UTC, -/+HH:MM:SS.SS... for local tz's
+	'([0-9][2]):'.	// hours hh:
+	'([0-9][2]):'.	// minutes mm:
+	'([0-9][2])(\.[0-9]+)?'. // seconds ss.ss...
+	'(Z|[+\-][0-9][2]:?[0-9][2])?'. // Z to indicate UTC, -/+HH:MM:SS.SS... for local tz's
 	'/';
 	if(preg_match($pattern,$datestr,$regs)){
 		// not utc

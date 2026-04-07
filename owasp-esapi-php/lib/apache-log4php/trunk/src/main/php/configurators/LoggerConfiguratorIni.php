@@ -42,10 +42,10 @@
  * searched in the defined constants, in the enviroments variables
  * and if not found there, it is
  * then searched in the configuration file being parsed.  The
- * corresponding value replaces the ${variableName} sequence.</p>
+ * corresponding value replaces the $[variableName] sequence.</p>
  * <p>For example, if <b>$_ENV['home']</b> env var is set to
  * <b>/home/xyz</b>, then every occurrence of the sequence
- * <b>${home}</b> will be interpreted as
+ * <b>$[home]</b> will be interpreted as
  * <b>/home/xyz</b>. See {@link LoggerOptionConverter::getSystemProperty()}
  * for details.</p>
  *
@@ -232,7 +232,7 @@ class LoggerConfiguratorIni implements LoggerConfigurator {
 	 * log4php.appender.A1.ident=log4php-test
 	 * 
 	 * ; A1's layout is a LoggerPatternLayout, using the conversion pattern
-	 * ; <b>%r %-5p %c{2} %M.%L %x - %m%n</b>. Thus, the log output will
+	 * ; <b>%r %-5p %c[2] %M.%L %x - %m%n</b>. Thus, the log output will
 	 * ; include the relative time since the start of the application in
 	 * ; milliseconds, followed by the level of the log request,
 	 * ; followed by the two rightmost components of the logger name,
@@ -241,7 +241,7 @@ class LoggerConfiguratorIni implements LoggerConfigurator {
 	 * ; Refer to the documentation of LoggerPatternLayout} for further information
 	 * ; on the syntax of the ConversionPattern key.
 	 * log4php.appender.A1.layout=LoggerPatternLayout
-	 * log4php.appender.A1.layout.ConversionPattern="%-4r %-5p %c{2} %M.%L %x - %m%n"
+	 * log4php.appender.A1.layout.ConversionPattern="%-4r %-5p %c[2] %M.%L %x - %m%n"
 	 * 
 	 * ; Set options for appender named "A2"
 	 * ; A2 should be a LoggerAppenderRollingFile, with maximum file size of 10 MB

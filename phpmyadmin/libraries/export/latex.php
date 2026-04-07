@@ -210,7 +210,7 @@ if (isset($plugin_list)) {
         unset($i);
 
         $buffer      = $crlf . '%' . $crlf . '% ' . __('Data') . ': ' . $table
-            . $crlf . '%' . $crlf . ' \\begin{longtable}{|';
+            . $crlf . '%' . $crlf . ' \\begin[longtable]{|';
 
         for ($index = 0; $index < $columns_cnt; $index++) {
             $buffer .= 'l|';
@@ -241,7 +241,7 @@ if (isset($plugin_list)) {
         if (isset($GLOBALS['latex_columns'])) {
             $buffer = '\\hline ';
             for ($i = 0; $i < $columns_cnt; $i++) {
-                $buffer .= '\\multicolumn{1}{|c|}{\\textbf{'
+                $buffer .= '\\multicolumn[1]{|c|}{\\textbf{'
                     . PMA_texEscape(stripslashes($columns[$i])) . '}} & ';
             }
 
@@ -298,7 +298,7 @@ if (isset($plugin_list)) {
             }
         }
 
-        $buffer = ' \\end{longtable}' . $crlf;
+        $buffer = ' \\end[longtable]' . $crlf;
         if (! PMA_exportOutputHandler($buffer)) {
             return false;
         }
@@ -369,7 +369,7 @@ if (isset($plugin_list)) {
          * Displays the table structure
          */
         $buffer      = $crlf . '%' . $crlf . '% ' . __('Structure') . ': ' . $table
-            . $crlf . '%' . $crlf . ' \\begin{longtable}{';
+            . $crlf . '%' . $crlf . ' \\begin[longtable]{';
         if (! PMA_exportOutputHandler($buffer)) {
             return false;
         }
@@ -391,19 +391,19 @@ if (isset($plugin_list)) {
         $buffer = $alignment . '} ' . $crlf ;
 
         $header = ' \\hline ';
-        $header .= '\\multicolumn{1}{|c|}{\\textbf{' . __('Column')
-            . '}} & \\multicolumn{1}{|c|}{\\textbf{' . __('Type')
-            . '}} & \\multicolumn{1}{|c|}{\\textbf{' . __('Null')
-            . '}} & \\multicolumn{1}{|c|}{\\textbf{' . __('Default') . '}}';
+        $header .= '\\multicolumn[1]{|c|}{\\textbf{' . __('Column')
+            . '}} & \\multicolumn[1]{|c|}{\\textbf{' . __('Type')
+            . '}} & \\multicolumn[1]{|c|}{\\textbf{' . __('Null')
+            . '}} & \\multicolumn[1]{|c|}{\\textbf{' . __('Default') . '}}';
         if ($do_relation && $have_rel) {
-            $header .= ' & \\multicolumn{1}{|c|}{\\textbf{' . __('Links to') . '}}';
+            $header .= ' & \\multicolumn[1]{|c|}{\\textbf{' . __('Links to') . '}}';
         }
         if ($do_comments) {
-            $header .= ' & \\multicolumn{1}{|c|}{\\textbf{' . __('Comments') . '}}';
+            $header .= ' & \\multicolumn[1]{|c|}{\\textbf{' . __('Comments') . '}}';
             $comments = PMA_getComments($db, $table);
         }
         if ($do_mime && $cfgRelation['mimework']) {
-            $header .= ' & \\multicolumn{1}{|c|}{\\textbf{MIME}}';
+            $header .= ' & \\multicolumn[1]{|c|}{\\textbf[MIME]}';
             $mime_map = PMA_getMIME($db, $table, true);
         }
 
@@ -496,7 +496,7 @@ if (isset($plugin_list)) {
             }
         } // end while
 
-        $buffer = ' \\end{longtable}' . $crlf;
+        $buffer = ' \\end[longtable]' . $crlf;
         return PMA_exportOutputHandler($buffer);
     } // end of the 'PMA_exportStructure' function
 

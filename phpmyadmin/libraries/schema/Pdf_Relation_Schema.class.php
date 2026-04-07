@@ -856,7 +856,7 @@ class PMA_Pdf_Relation_Schema extends PMA_Export_Relation_Schema
         if ($this->withDoc) {
             $pdf->SetLink($pdf->PMA_links['RT']['-'], -1);
             $pdf->Bookmark(__('Relational schema'));
-            $pdf->SetAlias('{00}', $pdf->PageNo());
+            $pdf->SetAlias('[00]', $pdf->PageNo());
             $this->topMargin = 28;
             $this->bottomMargin = 28;
         }
@@ -1163,7 +1163,7 @@ class PMA_Pdf_Relation_Schema extends PMA_Export_Relation_Schema
         $pdf->PMA_links['RT']['-'] = $pdf->AddLink();
         $pdf->SetX(10);
         $pdf->Cell(
-            0, 6, __('Page number:') . ' {00}', 0, 0,
+            0, 6, __('Page number:') . ' [00]', 0, 0,
             'R', 0, $pdf->PMA_links['RT']['-']
         );
         $pdf->SetX(10);

@@ -179,7 +179,7 @@ class Advisor
             $rule['name'] = $this->translate($rule['name']);
             $rule['issue'] = $this->translate($rule['issue']);
 
-            // Replaces {server_variable} with 'server_variable'
+            // Replaces [server_variable] with 'server_variable'
             // linking to server_variables.php
             $rule['recommendation'] = preg_replace(
                 '/\{([a-z_0-9]+)\}/Ui',

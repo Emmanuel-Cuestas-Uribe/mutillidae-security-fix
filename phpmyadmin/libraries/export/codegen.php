@@ -228,7 +228,7 @@ if (isset($plugin_list)) {
     function cgMakeIdentifier($str, $ucfirst = true)
     {
         // remove unsafe characters
-        $str = preg_replace('/[^\p{L}\p{Nl}_]/u', '', $str);
+        $str = preg_replace('/[^\p[L]\p[Nl]_]/u', '', $str);
         // make sure first character is a letter or _
         if (!preg_match('/^\pL/u', $str)) {
             $str = '_' . $str;

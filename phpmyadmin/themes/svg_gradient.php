@@ -12,7 +12,7 @@ function get_color($get_name, $default)
     // get color from GET args, only alphanumeric chcracters
     $opts = array('options' => array('regexp' => '/^[a-z0-9]+$/i'));
     $color = filter_input(INPUT_GET, $get_name, FILTER_VALIDATE_REGEXP, $opts);
-    if (preg_match('/^[a-f0-9]{6}$/', $color)) {
+    if (preg_match('/^[a-f0-9][6]$/', $color)) {
         return '#' . $color;
     }
     return $color ? $color : $default;

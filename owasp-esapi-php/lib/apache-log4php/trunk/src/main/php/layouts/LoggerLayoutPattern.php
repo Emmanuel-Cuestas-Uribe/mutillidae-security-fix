@@ -59,12 +59,12 @@
  * - <b>c</b> Used to output the category of the logging event. The category conversion specifier can be optionally followed by precision specifier, that is a decimal constant in brackets. 
  *         If a precision specifier is given, then only the corresponding number of right most components of the category name will be printed. 
  *         By default the category name is printed in full. 
- *         For example, for the category name "a.b.c" the pattern %c{2} will output "b.c". 
+ *         For example, for the category name "a.b.c" the pattern %c[2] will output "b.c". 
  * - <b>C</b> Used to output the fully qualified class name of the caller issuing the logging request. 
  *         This conversion specifier can be optionally followed by precision specifier, that is a decimal constant in brackets. 
  *         If a precision specifier is given, then only the corresponding number of right most components of the class name will be printed. 
  *         By default the class name is output in fully qualified form. 
- *         For example, for the class name "org.apache.xyz.SomeClass", the pattern %C{1} will output "SomeClass". 
+ *         For example, for the class name "org.apache.xyz.SomeClass", the pattern %C[1] will output "SomeClass". 
  * - <b>d</b> Used to output the date of the logging event. 
  *         The date conversion specifier may be followed by a date format specifier enclosed between braces.
  *         The format specifier follows the {@link PHP_MANUAL#date} function.
@@ -75,7 +75,7 @@
  *         It is recommended to use the predefined log4php date formatters. 
  *         These can be specified using one of the strings "ABSOLUTE", "DATE" and "ISO8601" for specifying 
  *         AbsoluteTimeDateFormat, DateTimeDateFormat and respectively ISO8601DateFormat. 
- *         For example, %d{ISO8601} or %d{ABSOLUTE}. 
+ *         For example, %d[ISO8601] or %d[ABSOLUTE]. 
  * - <b>F</b> Used to output the file name where the logging request was issued. 
  * - <b>l</b> Used to output location information of the caller which generated the logging event. 
  * - <b>L</b> Used to output the line number from where the logging request was issued.
@@ -90,7 +90,7 @@
  * - <b>X</b> Used to output the MDC (mapped diagnostic context) associated with 
  *            the thread that generated the logging event. 
  *            The X conversion character must be followed by the key for the map placed between braces, 
- *            as in <i>%X{clientNumber}</i> where clientNumber is the key.
+ *            as in <i>%X[clientNumber]</i> where clientNumber is the key.
  *            The value in the MDC corresponding to the key will be output.
  *            See {@link LoggerMDC} class for more details. 
  * - <b>%</b> The sequence %% outputs a single percent sign.  
